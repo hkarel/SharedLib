@@ -1313,7 +1313,7 @@ DECL_IMPL_LIST(T*)::addCopy(const T& item)
   if (d->container == Container::No)
     throw LIST_EXCEPT(ERR_NOCREATE_OBJ);
 
-  return add(d->allocator.create(&item));
+  return add(d->allocator.create(const_cast<T*>(&item)));
 }
 
 DECL_IMPL_LIST(void)::clear()
@@ -1495,7 +1495,7 @@ DECL_IMPL_LIST(T*)::addCopyInSort(const T& item, const FindResult& fr)
     if (d->container == Container::No)
       throw LIST_EXCEPT(ERR_NOCREATE_OBJ);
 
-    return addInSort(d->allocator.create(&item), fr);
+    return addInSort(d->allocator.create(const_cast<T*>(&item)), fr);
 }
 
 DECL_IMPL_LIST(T*)::insert(int index)
